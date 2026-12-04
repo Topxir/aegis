@@ -39,3 +39,39 @@ jobs:
         with:
           name: aegis-android
           path: apps/aegis-android/app/build/outputs/apk/release/*.apk
+
+  server:
+    name: Server (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates/aegis-server
+      - name: Build
+        working-directory: crates/aegis-server
+        run: cargo build --release --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aegis-server-linux
+          path: crates/aegis-server/target/release/aegis-serverd
+
+  publish:
+    name: Attach server binary to release
+    needs: server
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: aegis-server-linux
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv aegis-serverd aegis-server-linux-x86_64
+          gh release upload "$GITHUB_REF_NAME" aegis-server-linux-x86_64 \
+            --repo "$GITHUB_REPOSITORY" --clobber

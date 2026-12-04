@@ -520,7 +520,7 @@ mod backdrop_tests {
     fn base64_round_trip() {
         for n in 0..20u8 {
             let v: Vec<u8> = (0..n).map(|i| i.wrapping_mul(37)).collect();
-            assert_eq!(unb64(&b64(&v)).unwrap(), v);
+            assert_eq!(unb64(&b64(&v)), Some(v));
         }
         assert_eq!(b64(b"foobar"), "Zm9vYmFy");
         assert_eq!(b64(b"fo"), "Zm8=");
@@ -533,7 +533,7 @@ mod backdrop_tests {
         assert_eq!(l.wallpaper, Wallpaper::None);
         l.set_photo(&[0xff, 0xd8, 0xff]);
         assert_eq!(l.wallpaper, Wallpaper::Photo);
-        assert_eq!(l.photo_bytes().unwrap(), vec![0xff, 0xd8, 0xff]);
+        assert_eq!(l.photo_bytes(), Some(vec![0xff, 0xd8, 0xff]));
         assert!(l.set("photo", ""));
         assert_eq!(l.wallpaper, Wallpaper::None);
         assert!(l.set("effect", "snow") && l.set("effect_scope", "full"));

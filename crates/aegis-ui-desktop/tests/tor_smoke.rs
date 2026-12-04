@@ -15,7 +15,10 @@ use std::time::{Duration, Instant};
 #[ignore]
 fn onion_health_through_bundled_tor() {
     if tor::locate().is_none() {
-        std::env::set_var("AEGIS_TOR_EXE", "C:/Users/maksi/.aegis-tools/tor/tor/tor.exe");
+        if let Some(home) = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")) {
+            let exe = std::path::PathBuf::from(home).join(".aegis-tools/tor/tor/tor.exe");
+            std::env::set_var("AEGIS_TOR_EXE", exe);
+        }
     }
     let dir = std::env::temp_dir().join("aegis-tor-smoke");
     let tor = Tor::default();

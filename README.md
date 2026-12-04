@@ -24,6 +24,14 @@ password; no phone number or e-mail. Status: **alpha, no external audit.**
   available. Updates are signed and verified before installing.
 - Russian and English interface.
 
+## Download
+
+[Latest release](https://github.com/Topxir/aegis/releases/latest):
+
+- `aegis-desktop-win64.zip` - Windows client with the Tor bundle (WebView2 Runtime required)
+- `aegis-android.apk` - Android client
+- `SHA256SUMS.txt` - checksums for every asset
+
 ## Current state
 
 The `redesign` branch carries the new black interface and an appearance section in the settings.
@@ -79,14 +87,18 @@ compromise would put someone at risk.
 | Path | |
 |---|---|
 | `crates/aegis-core` | Protocol v2: keys, sealed messages, groups, vault, proof of work, client |
+| `crates/aegis-server` | Relay: directory, queues, blobs, HTTP (own workspace) |
 | `crates/aegis-ui-desktop` | Windows client (WebView2) |
 | `apps/aegis-android` | Android client (Kotlin, Compose) |
+| `deploy/` | Docker, systemd, Tor and Caddy deployment kit |
+| `site/` | Static landing page (GitHub Pages) |
 | `builds/` | Prebuilt binaries |
 
 ## Building
 
 Rust (Windows): `cargo build --release -p aegis-ui-desktop`, tests:
-`cargo test --workspace`.
+`cargo test --workspace`. The relay is a separate workspace:
+`cd crates/aegis-server && cargo build --release --locked`.
 
 Android (JDK 17, Android SDK 34): `cd apps/aegis-android && ./gradlew testDebugUnitTest assembleRelease`.
 The unit tests check the Kotlin implementation against `docs/test-vectors.json` produced by the
@@ -94,9 +106,14 @@ Rust core.
 
 ## Server
 
-The relay server is not part of this repository. What a server has to do is specified in
-[docs/PROTOCOL.md](docs/PROTOCOL.md). Clients refuse `http://` to anything but loopback and
-`.onion`.
+The relay is `crates/aegis-server` (its own Cargo workspace). It listens on `127.0.0.1:8443`,
+requires the launch key in `AEGIS_SERVER_KEY`, and stores one data directory. It can run as a Tor
+onion service, so the host needs no open inbound ports and your own PC can be off.
+
+Deploy with Docker, systemd, Tor or a Caddy TLS proxy: [deploy/README.md](deploy/README.md).
+A Linux binary and a container image are built by the release workflow.
+
+Clients refuse `http://` to anything but loopback and `.onion`.
 
 ## License
 
@@ -129,6 +146,14 @@ AGPL-3.0-or-later.
 - Встроенный Tor (включён по умолчанию, есть мосты), SOCKS5-прокси по желанию. Обновления
   подписаны и проверяются перед установкой.
 - Интерфейс на русском и английском.
+
+**Скачать**
+
+[Последний выпуск](https://github.com/Topxir/aegis/releases/latest):
+
+- `aegis-desktop-win64.zip` — клиент для Windows вместе с Tor (нужен WebView2 Runtime)
+- `aegis-android.apk` — клиент для Android
+- `SHA256SUMS.txt` — контрольные суммы всех файлов
 
 **Текущее состояние**
 
@@ -178,3 +203,11 @@ AGPL-3.0-or-later.
   Cloudflare: он видит ваш IP и время трафика, но не содержимое. Держите Tor включённым или
   используйте прокси или свой сервер.
 - Нет звонков и синхронизации истории между устройствами.
+
+**Свой сервер**
+
+Сервер-ретранслятор теперь лежит в `crates/aegis-server` (отдельный Cargo workspace). Он слушает
+`127.0.0.1:8443`, требует ключ запуска в `AEGIS_SERVER_KEY` и хранит один каталог данных. Его можно
+поднять как Tor onion-сервис: входящие порты на хосте не нужны, а ваш ПК может быть выключен.
+Docker, systemd, Tor и Caddy: [deploy/README.md](deploy/README.md). Linux-бинарник и образ
+контейнера собирает релизный workflow.

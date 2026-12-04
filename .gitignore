@@ -46,10 +46,16 @@ Thumbs.db
 builds/android-apk/*.apk
 !builds/desktop/*.exe
 !builds/desktop/*.dll
+builds/desktop/tor/
+builds/desktop-fix/
+builds/update/
+builds/release/
 
-# The relay server is kept out of the repository
-crates/aegis-server/
+# The relay server is built from source. Keep its data, builds and launch-key
+# material out of the repository.
 builds/server/
+*.dpapi
+deploy/.env
 scripts/build.local.ps1
 target-ui/
 *.WebView2/

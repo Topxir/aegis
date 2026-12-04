@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis - end-to-end encrypted messenger</title>
+<meta name="description" content="A small end-to-end encrypted messenger for Windows and Android. No phone number, no e-mail, no plaintext on the relay.">
+<meta name="theme-color" content="#0a0b0a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="Aegis home">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span>AEGIS</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#limits">Limits</a>
+    <a href="#host">Self-host</a>
+    <a href="https://github.com/Topxir/aegis">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Windows + Android / protocol v2</p>
+      <h1>A messenger<br>that keeps<br><span class="accent">its mouth shut.</span></h1>
+      <p class="lede">No phone number. No e-mail. No address book upload. Direct chats are
+        end-to-end encrypted with X3DH and a Double Ratchet, and the relay stores only padded
+        frames it cannot open.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-desktop-win64.zip">
+          Download for Windows
+          <span class="button-note">zip, 64-bit</span>
+        </a>
+        <a class="button" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-android.apk">
+          Android APK
+          <span class="button-note">sideload</span>
+        </a>
+      </div>
+      <p class="status"><span class="dot" aria-hidden="true"></span> v0.3.2, alpha. No external audit.
+        <a href="https://github.com/Topxir/aegis/releases">All releases and checksums</a></p>
+    </div>
+
+    <figure class="wire" aria-label="Encrypted frame diagram">
+      <div class="wire-head">
+        <span>sealed frame</span>
+        <span>type 02</span>
+      </div>
+      <pre class="wire-body"><span class="dim">header</span>   queue   <span class="val">7f3a…c1</span>
+<span class="dim">body</span>     <span class="val">aead(chacha20-poly1305)</span>
+<span class="dim">size</span>     padded to a bucket
+<span class="dim">sender</span>   <span class="muted">not in the frame</span>
+<span class="dim">server</span>   <span class="muted">cannot open it</span>
+
+<span class="dim">client</span> ──tor──▶ <span class="val">relay</span> ──▶ <span class="dim">queue</span>
+<span class="dim">keys</span>   X25519 · Ed25519
+<span class="dim">ratchet</span> forward secrecy</pre>
+      <figcaption>What the relay receives. It knows the queue and the time, not the author or the text.</figcaption>
+    </figure>
+  </section>
+
+  <section id="how" class="section">
+    <div class="section-head">
+      <p class="kicker">01 / the short version</p>
+      <h2>Three things it gets right.</h2>
+    </div>
+    <div class="rows">
+      <article class="row">
+        <span class="num">01</span>
+        <div>
+          <h3>End-to-end by default</h3>
+          <p>Direct chats use X3DH and a Double Ratchet. A stolen device key does not open earlier
+            messages. Groups and channels use sender keys, one chain per sender. X25519, Ed25519,
+            ChaCha20-Poly1305 and HKDF, from audited Rust crates.</p>
+        </div>
+      </article>
+      <article class="row">
+        <span class="num">02</span>
+        <div>
+          <h3>The relay is blind</h3>
+          <p>The server stores encrypted frames of fixed sizes for a limited time and keeps no IP
+            log. Optional cover traffic makes message timing less useful. With Tor on, the server
+            does not see where a client connects from.</p>
+        </div>
+      </article>
+      <article class="row">
+        <span class="num">03</span>
+        <div>
+          <h3>Your device holds the keys</h3>
+          <p>One vault file encrypted with a key derived from your password (Argon2id). PIN lock,
+            disappearing messages, private notifications, screenshot shield, and photos or videos
+            with metadata stripped before sending.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="limits" class="section split">
+    <div class="section-head">
+      <p class="kicker">02 / what it does not do</p>
+      <h2>No magic. Read the limits.</h2>
+    </div>
+    <div class="limits">
+      <p>The server sees which queue receives a message and when, plus the username-to-key
+        directory. With Tor off, the TLS terminator (Cloudflare or your proxy) sees your IP address
+        and traffic timing, not the contents.</p>
+      <p>There are no calls and no message history sync between devices. The project has had no
+        independent audit. Do not rely on it where a compromise would put someone at risk.</p>
+      <p><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md">Read the protocol</a>
+        and <a href="https://github.com/Topxir/aegis/blob/redesign/SECURITY.md">the security notes</a>.</p>
+    </div>
+  </section>
+
+  <section id="host" class="section">
+    <div class="section-head">
+      <p class="kicker">03 / run your own</p>
+      <h2>The relay is one binary.</h2>
+    </div>
+    <div class="host-grid">
+      <div>
+        <p>Keep the server on a VPS or an always-on box. It can run as a Tor onion service, so the
+          host needs no open inbound ports and your own PC can be off. State is one directory.</p>
+        <p><a href="https://github.com/Topxir/aegis/blob/redesign/deploy/README.md">Deployment guide</a>
+          covers Docker, systemd, Tor and an optional Caddy TLS proxy.</p>
+      </div>
+      <pre class="code"><span class="dim"># on a Debian or Ubuntu host</span>
+git clone https://github.com/Topxir/aegis.git
+cd aegis
+sudo AEGIS_SERVER_KEY='…' bash deploy/install.sh
+sudo bash deploy/setup-tor.sh</pre>
+    </div>
+  </section>
+
+  <section class="verify">
+    <div>
+      <p class="kicker">Before you run it</p>
+      <h2>Check the hash.</h2>
+    </div>
+    <p>Every release ships a <code>SHA256SUMS.txt</code>. Compare it with the file you downloaded.
+      The source is AGPL-3.0-or-later and builds with the Rust toolchain and Android SDK 34.</p>
+    <a class="button" href="https://github.com/Topxir/aegis/releases/latest">Open the latest release</a>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span>AEGIS</span>
+  </div>
+  <p>AGPL-3.0-or-later. No analytics, no third-party scripts on this page.</p>
+  <p><a href="https://github.com/Topxir/aegis">Source</a> · <a href="https://github.com/Topxir/aegis/blob/redesign/SECURITY.md">Report a vulnerability</a></p>
+</footer>
+</body>
+</html>
