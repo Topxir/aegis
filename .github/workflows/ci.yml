@@ -39,7 +39,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - name: Unit tests (protocol vectors)
         working-directory: apps/aegis-android
         run: ./gradlew testDebugUnitTest
