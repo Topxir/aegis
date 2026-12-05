@@ -41,7 +41,7 @@ jobs:
           java-version: "17"
       - name: Unit tests (protocol vectors)
         working-directory: apps/aegis-android
-        run: ./gradlew testDebugUnitTest
+        run: bash ./gradlew testDebugUnitTest
 
   supply-chain:
     name: cargo-deny

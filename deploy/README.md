@@ -34,8 +34,9 @@ Then copy `deploy/.env` to the server (for example `scp deploy/.env root@host:/r
 and run `sudo bash deploy/install.sh` without the variable. The file is git-ignored and readable
 only by its owner.
 
-The installer builds the image from source and starts it with `restart: unless-stopped`. State
-lives in the Docker volume `aegis-data` and survives reboots.
+The installer pulls the public image `ghcr.io/topxir/aegis-server:0.3.2` and starts it with
+`restart: unless-stopped`. If the pull fails it builds from source. State lives in the Docker
+volume `aegis-data` and survives reboots.
 
 ## 3. Publish
 

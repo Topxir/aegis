@@ -41,7 +41,12 @@ printf 'AEGIS_SERVER_KEY=%s\nAEGIS_OWNER_ED_PK=%s\n' "$AEGIS_SERVER_KEY" "$OWNER
 chmod 600 "$ENV_FILE"
 
 cd "$ROOT"
-docker compose --env-file "$ENV_FILE" -f deploy/docker-compose.yml up -d --build
+if docker compose --env-file "$ENV_FILE" -f deploy/docker-compose.yml pull; then
+    docker compose --env-file "$ENV_FILE" -f deploy/docker-compose.yml up -d
+else
+    echo "prebuilt image unavailable; building from source..."
+    docker compose --env-file "$ENV_FILE" -f deploy/docker-compose.yml up -d --build
+fi
 
 echo
 echo "Aegis server is running on 127.0.0.1:8443."
