@@ -132,8 +132,9 @@ Cloudflare Tunnel (freeoasis.space) ─ запасной вход, настра�
 Платформы и операции:
 
 - Сервер и туннель на этом ПК запускаются вручную: после перезагрузки нужен `Aegis server.bat`.
-  Для постоянной работы без ПК: `deploy/install.sh` на VPS и `deploy/setup-tor.sh`.
-- GitHub Releases заполняются вручную или релизным workflow; APK подписывается только на
+  Для постоянной работы без ПК на VPS: публичный образ `ghcr.io/topxir/aegis-server:0.3.2`,
+  `deploy/install.sh` и `deploy/setup-tor.sh`.
+- GitHub Releases собираются вручную: workflow собирает артефакты, APK подписывается только на
   машине владельца (ключ не в репозитории).
 - CI проверяет clippy и тесты, но `cargo fmt --check` отключён: репозиторий намеренно не
   отформатирован rustfmt.
