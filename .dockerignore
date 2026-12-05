@@ -1,0 +1,13 @@
+.git
+.github
+target
+**/target
+builds
+apps
+site
+docs
+motion
+vpn
+porunaha.png
+*.apk
+*.zip
