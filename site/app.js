@@ -9,6 +9,26 @@
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+  // Rotating queue IDs - simulates new frames arriving at the relay
+  const queueIds = [
+    "7f3a&#8230;c1", "9c02&#8230;4d", "b8e0&#8230;a9", "330f&#8230;6b",
+    "a91c&#8230;2a", "e2d8&#8230;f7", "55de&#8230;03", "4d11&#8230;7f"
+  ];
+  let queueIndex = 0;
+  const queueEl = document.getElementById("queue-id");
+
+  function rotateQueue() {
+    if (!queueEl || reduce.matches) return;
+    queueIndex = (queueIndex + 1) % queueIds.length;
+    queueEl.style.opacity = "0";
+    setTimeout(() => {
+      queueEl.innerHTML = queueIds[queueIndex];
+      queueEl.style.opacity = "1";
+    }, 200);
+  }
+
+  setInterval(rotateQueue, 4200);
+
   function revealAll() {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
   }
@@ -105,6 +125,30 @@
           button.classList.remove("ok");
         }, 1600);
       });
+    });
+  }
+
+  // Subtle hover parallax on the relay stage
+  const relayStage = document.querySelector(".relay-stage");
+  if (relayStage && !reduce.matches) {
+    relayStage.addEventListener("mousemove", (e) => {
+      const rect = relayStage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const capsule = relayStage.querySelector(".capsule");
+      const core = relayStage.querySelector(".core");
+      if (capsule) {
+        capsule.style.transform = `translate(calc(-50% + ${x * 8}px), calc(-50% + ${y * 4}px))`;
+      }
+      if (core) {
+        core.style.transform = `translate(calc(-50% + ${x * 4}px), calc(-50% + ${y * 2}px))`;
+      }
+    });
+    relayStage.addEventListener("mouseleave", () => {
+      const capsule = relayStage.querySelector(".capsule");
+      const core = relayStage.querySelector(".core");
+      if (capsule) capsule.style.transform = "";
+      if (core) core.style.transform = "";
     });
   }
 

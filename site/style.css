@@ -169,6 +169,15 @@ footer {
 .relay {
   position: relative;
   z-index: 1;
+  opacity: 0;
+  animation: hero-enter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.relay { animation-delay: 0.15s; }
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
 }
 
 .kicker {
@@ -520,6 +529,23 @@ h1 .accent {
   animation: fade-plain 9.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
+.cap-plain::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: typing 1.4s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
 .cap-hex {
   font-family: var(--mono);
   font-size: 10px;
@@ -620,6 +646,7 @@ h1 .accent {
   font-weight: 500;
   color: var(--text);
   text-transform: none;
+  transition: opacity 0.2s ease;
 }
 
 .relay figcaption {
@@ -1326,8 +1353,18 @@ footer a {
     opacity: 1;
   }
 
+  .cap-plain::after {
+    display: none;
+  }
+
   .morph {
     --p: 1 !important;
+  }
+
+  .hero-copy,
+  .relay {
+    opacity: 1;
+    animation: none;
   }
 
   .js .reveal {
