@@ -68,7 +68,7 @@
           }
         });
       },
-      { rootMargin: "0px", threshold: 0.15 }
+      { rootMargin: "0px 0px -20% 0px", threshold: 0.05 }
     );
     sections.forEach((el) => secObserver.observe(el));
   }
