@@ -6,10 +6,18 @@
 <title>Aegis - end-to-end encrypted messenger</title>
 <meta name="description" content="A small end-to-end encrypted messenger for Windows and Android. No phone number, no e-mail, no plaintext on the relay.">
 <meta name="theme-color" content="#0a0b0a">
+<meta property="og:title" content="Aegis - end-to-end encrypted messenger">
+<meta property="og:description" content="No phone number. No e-mail. Direct chats sealed with X3DH and a Double Ratchet. The relay keeps only padded frames it cannot open.">
+<meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
+
 <header class="top">
   <a class="brand" href="#top" aria-label="Aegis home">
     <span class="brand-mark" aria-hidden="true"></span>
@@ -17,9 +25,10 @@
   </a>
   <nav aria-label="Main">
     <a href="#how">How it works</a>
+    <a href="#frame">The frame</a>
     <a href="#limits">Limits</a>
     <a href="#host">Self-host</a>
-    <a href="https://github.com/Topxir/aegis">GitHub</a>
+    <a class="nav-out" href="https://github.com/Topxir/aegis">GitHub <span aria-hidden="true">&#8599;</span></a>
   </nav>
 </header>
 
@@ -27,41 +36,76 @@
   <section class="hero">
     <div class="hero-copy">
       <p class="kicker">Windows + Android / protocol v2</p>
-      <h1>A messenger<br>that keeps<br><span class="accent">its mouth shut.</span></h1>
-      <p class="lede">No phone number. No e-mail. No address book upload. Direct chats are
-        end-to-end encrypted with X3DH and a Double Ratchet, and the relay stores only padded
-        frames it cannot open.</p>
+      <h1>A messenger that keeps <span class="accent">its mouth shut.</span></h1>
+      <p class="lede">No phone number. No e-mail. No address book upload. Direct chats use X3DH and a Double Ratchet, and the relay stores only padded frames it cannot open.</p>
       <div class="actions">
         <a class="button primary" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-desktop-win64.zip">
           Download for Windows
-          <span class="button-note">zip, 64-bit</span>
+          <span class="button-note">zip / 64-bit</span>
         </a>
         <a class="button" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-android.apk">
           Android APK
           <span class="button-note">sideload</span>
         </a>
       </div>
-      <p class="status"><span class="dot" aria-hidden="true"></span> v0.3.2-r2, alpha. No external audit.
-        <a href="https://github.com/Topxir/aegis/releases">All releases and checksums</a></p>
+      <p class="status"><span class="dot" aria-hidden="true"></span> v0.3.2-r2 / alpha / no external audit.
+        <a href="https://github.com/Topxir/aegis/releases">Releases and checksums</a></p>
     </div>
 
-    <figure class="wire" aria-label="Encrypted frame diagram">
-      <div class="wire-head">
+    <figure class="relay">
+      <div class="relay-bar">
         <span>sealed frame</span>
-        <span>type 02</span>
+        <span class="relay-live"><i aria-hidden="true"></i> live path</span>
       </div>
-      <pre class="wire-body"><span class="dim">header</span>   queue   <span class="val">7f3a…c1</span>
-<span class="dim">body</span>     <span class="val">aead(chacha20-poly1305)</span>
-<span class="dim">size</span>     padded to a bucket
-<span class="dim">sender</span>   <span class="muted">not in the frame</span>
-<span class="dim">server</span>   <span class="muted">cannot open it</span>
 
-<span class="dim">client</span> ──tor──▶ <span class="val">relay</span> ──▶ <span class="dim">queue</span>
-<span class="dim">keys</span>   X25519 · Ed25519
-<span class="dim">ratchet</span> forward secrecy</pre>
-      <figcaption>What the relay receives. It knows the queue and the time, not the author or the text.</figcaption>
+      <div class="relay-stage" aria-hidden="true">
+        <div class="rail"></div>
+        <span class="packet packet-1"></span>
+        <span class="packet packet-2"></span>
+        <span class="packet packet-3"></span>
+
+        <div class="core">
+          <span class="core-ring"></span>
+          <span class="core-box"></span>
+          <span class="core-name">relay</span>
+          <span class="core-note">cannot open</span>
+        </div>
+
+        <div class="capsule">
+          <span class="cap-text cap-plain">usual place, 9pm?</span>
+          <span class="cap-text cap-hex">7f3a 9c02 4d11</span>
+          <span class="cap-seal">sealed</span>
+        </div>
+
+        <div class="stage-node node-a">
+          <span class="node-avatar"></span>
+          <span class="node-name">device a</span>
+          <span class="node-note">plaintext</span>
+        </div>
+        <div class="stage-node node-b">
+          <span class="node-avatar"></span>
+          <span class="node-name">device b</span>
+          <span class="node-note">decrypted on device</span>
+        </div>
+      </div>
+
+      <div class="relay-meta">
+        <span>queue <b>7f3a&#8230;c1</b></span>
+        <span>size <b>512 B</b></span>
+        <span>author <b>absent</b></span>
+      </div>
+      <figcaption>The relay sees a fixed-size frame, a queue, and a time. Not the author or the text.</figcaption>
     </figure>
   </section>
+
+  <ul class="specs" aria-label="Cryptographic primitives">
+    <li>X25519</li>
+    <li>Ed25519</li>
+    <li>ChaCha20-Poly1305</li>
+    <li>HKDF</li>
+    <li>Argon2id</li>
+    <li>Double Ratchet</li>
+  </ul>
 
   <section id="how" class="section">
     <div class="section-head">
@@ -69,69 +113,96 @@
       <h2>Three things it gets right.</h2>
     </div>
     <div class="rows">
-      <article class="row">
+      <article class="row reveal">
         <span class="num">01</span>
         <div>
           <h3>End-to-end by default</h3>
-          <p>Direct chats use X3DH and a Double Ratchet. A stolen device key does not open earlier
-            messages. Groups and channels use sender keys, one chain per sender. X25519, Ed25519,
-            ChaCha20-Poly1305 and HKDF, from audited Rust crates.</p>
+          <p>Direct chats use X3DH and a Double Ratchet. A stolen device key does not open earlier messages. Groups and channels use sender keys, one chain per sender. X25519, Ed25519, ChaCha20-Poly1305 and HKDF, from audited Rust crates.</p>
         </div>
+        <span class="row-tag">e2ee</span>
       </article>
-      <article class="row">
+      <article class="row reveal">
         <span class="num">02</span>
         <div>
           <h3>The relay is blind</h3>
-          <p>The server stores encrypted frames of fixed sizes for a limited time and keeps no IP
-            log. Optional cover traffic makes message timing less useful. With Tor on, the server
-            does not see where a client connects from.</p>
+          <p>The server stores encrypted frames of fixed sizes for a limited time and keeps no IP log. Optional cover traffic makes message timing less useful. With Tor on, the server does not see where a client connects from.</p>
         </div>
+        <span class="row-tag">relay</span>
       </article>
-      <article class="row">
+      <article class="row reveal">
         <span class="num">03</span>
         <div>
           <h3>Your device holds the keys</h3>
-          <p>One vault file encrypted with a key derived from your password (Argon2id). PIN lock,
-            disappearing messages, private notifications, screenshot shield, and photos or videos
-            with metadata stripped before sending.</p>
+          <p>One vault file encrypted with a key derived from your password (Argon2id). PIN lock, disappearing messages, private notifications, screenshot shield, and photos or videos with metadata stripped before sending.</p>
         </div>
+        <span class="row-tag">vault</span>
       </article>
+    </div>
+  </section>
+
+  <section id="frame" class="frame-section">
+    <div class="frame-inner">
+      <div class="frame-copy">
+        <p class="kicker">02 / the shape of a secret</p>
+        <h2>Every message leaves as a brick.</h2>
+        <p>Before a frame leaves your device, it is padded to a fixed bucket between 256 bytes and 16 KB. A one-word reply and a paragraph look the same to the relay.</p>
+        <dl class="facts">
+          <div><dt>Buckets</dt><dd>256 B &#8594; 16 KB</dd></div>
+          <div><dt>Metadata</dt><dd>queue + time</dd></div>
+          <div><dt>Content</dt><dd>AEAD-sealed</dd></div>
+        </dl>
+      </div>
+
+      <div class="morph-wrap">
+        <div class="morph" aria-hidden="true">
+          <div class="morph-card">
+            <div class="morph-plain">
+              <span>usual place, 9pm?</span>
+              <span class="morph-time">21:04 &#10003;&#10003;</span>
+            </div>
+            <div class="morph-sealed">
+              <span class="mf-head">frame 0x02 / 512 B</span>
+              <span class="mf-hex">7f3a 9c02 4d11 b8e0<br>9a77 1c04 e2d8 330f<br>a91c 55de 03f7 6b2a</span>
+              <span class="mf-foot"><span>queue 7f3a&#8230;c1</span><span>author absent</span></span>
+            </div>
+          </div>
+          <span class="morph-label label-plain">message</span>
+          <span class="morph-label label-sealed">sealed frame</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="limits" class="section split">
     <div class="section-head">
-      <p class="kicker">02 / what it does not do</p>
+      <p class="kicker">03 / what it does not do</p>
       <h2>No magic. Read the limits.</h2>
     </div>
     <div class="limits">
-      <p>The server sees which queue receives a message and when, plus the username-to-key
-        directory. With Tor off, the TLS terminator (Cloudflare or your proxy) sees your IP address
-        and traffic timing, not the contents.</p>
-      <p>There are no calls and no message history sync between devices. The project has had no
-        independent audit. Do not rely on it where a compromise would put someone at risk.</p>
-      <p><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md">Read the protocol</a>
-        and <a href="https://github.com/Topxir/aegis/blob/redesign/SECURITY.md">the security notes</a>.</p>
+      <p>The server sees which queue receives a message and when, plus the username-to-key directory. With Tor off, the TLS terminator (Cloudflare or your proxy) sees your IP address and traffic timing, not the contents.</p>
+      <p>There are no calls and no message history sync between devices. The project has had no independent audit. Do not rely on it where a compromise would put someone at risk.</p>
+      <p><a href="https://github.com/Topxir/aegis/blob/main/docs/PROTOCOL.md">Read the protocol</a> and <a href="https://github.com/Topxir/aegis/blob/main/SECURITY.md">the security notes</a>.</p>
     </div>
   </section>
 
   <section id="host" class="section">
     <div class="section-head">
-      <p class="kicker">03 / run your own</p>
+      <p class="kicker">04 / run your own</p>
       <h2>The relay is one binary.</h2>
     </div>
     <div class="host-grid">
       <div>
-        <p>Keep the server on a VPS or an always-on box. It can run as a Tor onion service, so the
-          host needs no open inbound ports and your own PC can be off. State is one directory.</p>
-        <p><a href="https://github.com/Topxir/aegis/blob/redesign/deploy/README.md">Deployment guide</a>
-          covers Docker, systemd, Tor and an optional Caddy TLS proxy.</p>
+        <p>Keep the server on a VPS or an always-on box. It can run as a Tor onion service, so the host needs no open inbound ports and your own PC can be off. State is one directory.</p>
+        <p>The <a href="https://github.com/Topxir/aegis/blob/main/deploy/README.md">deployment guide</a> covers Docker, systemd, Tor and an optional Caddy or Cloudflare TLS terminator.</p>
       </div>
-      <pre class="code"><span class="dim"># on a Debian or Ubuntu host</span>
+      <div class="code-wrap">
+        <button class="copy" type="button" data-copy="git clone https://github.com/Topxir/aegis.git&#10;cd aegis&#10;sudo AEGIS_SERVER_KEY='...' bash deploy/install.sh&#10;sudo bash deploy/setup-tor.sh" aria-label="Copy install commands">copy</button>
+        <pre class="code"><span class="dim"># on a Debian or Ubuntu host</span>
 git clone https://github.com/Topxir/aegis.git
 cd aegis
-sudo AEGIS_SERVER_KEY='…' bash deploy/install.sh
+sudo AEGIS_SERVER_KEY='&#8230;' bash deploy/install.sh
 sudo bash deploy/setup-tor.sh</pre>
+      </div>
     </div>
   </section>
 
@@ -140,8 +211,7 @@ sudo bash deploy/setup-tor.sh</pre>
       <p class="kicker">Before you run it</p>
       <h2>Check the hash.</h2>
     </div>
-    <p>Every release ships a <code>SHA256SUMS.txt</code>. Compare it with the file you downloaded.
-      The source is AGPL-3.0-or-later and builds with the Rust toolchain and Android SDK 34.</p>
+    <p>Every release ships a <code>SHA256SUMS.txt</code>. Compare it with the file you downloaded. The source is AGPL-3.0-or-later and builds with the Rust toolchain and Android SDK 34.</p>
     <a class="button" href="https://github.com/Topxir/aegis/releases/latest">Open the latest release</a>
   </section>
 </main>
@@ -152,7 +222,7 @@ sudo bash deploy/setup-tor.sh</pre>
     <span>AEGIS</span>
   </div>
   <p>AGPL-3.0-or-later. No analytics, no third-party scripts on this page.</p>
-  <p><a href="https://github.com/Topxir/aegis">Source</a> · <a href="https://github.com/Topxir/aegis/blob/redesign/SECURITY.md">Report a vulnerability</a></p>
+  <p><a href="https://github.com/Topxir/aegis">Source</a> / <a href="https://github.com/Topxir/aegis/blob/main/SECURITY.md">Report a vulnerability</a></p>
 </footer>
 </body>
 </html>
