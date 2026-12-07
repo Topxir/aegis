@@ -1548,27 +1548,28 @@ footer .brand-mark {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    animation-play-state: paused !important;
   }
 
   .capsule {
-    left: 50%;
-    width: 132px;
-    border-radius: 2px;
-    border-color: rgba(184, 242, 75, 0.45);
+    animation: none !important;
+    left: 50% !important;
+    width: 132px !important;
+    border-radius: 2px !important;
+    border-color: rgba(184, 242, 75, 0.45) !important;
+    transform: translate(-50%, -50%) !important;
   }
 
   .cap-plain,
-  .capsule::after {
-    display: none;
+  .capsule::after,
+  .cap-plain::after {
+    display: none !important;
+    animation: none !important;
   }
 
   .cap-hex,
   .cap-seal {
-    opacity: 1;
-  }
-
-  .cap-plain::after {
-    display: none;
+    opacity: 1 !important;
   }
 
   .morph {
@@ -1584,5 +1585,32 @@ footer .brand-mark {
   .js .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .morph-card::before,
+  .morph-card::after,
+  .capsule::before,
+  .morph-plain::before,
+  .verify::before,
+  .section::before,
+  .specs li::after,
+  .button::before {
+    display: none !important;
+  }
+
+  .js .row.in .num {
+    animation: none;
+  }
+
+  footer .brand-mark {
+    animation: none;
+  }
+
+  .progress {
+    animation: none;
+  }
+
+  .relay-live i {
+    animation: blink 2.8s ease-in-out infinite;
   }
 }
