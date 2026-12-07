@@ -1145,6 +1145,220 @@ footer a {
 .js .row:nth-child(2) { transition-delay: 0.07s; }
 .js .row:nth-child(3) { transition-delay: 0.14s; }
 
+/* ===== Unique messenger touches ===== */
+
+/* Glowing accent line that sweeps across sections on scroll */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js .section.in-view::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Spec pills get a subtle magnetic hover */
+.specs li {
+  position: relative;
+  overflow: hidden;
+}
+
+.specs li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(184, 242, 75, 0.15), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.specs li:hover::after {
+  opacity: 1;
+}
+
+/* Row number pulses when row enters */
+@keyframes num-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.js .row.in .num {
+  animation: num-pop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.js .row:nth-child(1).in .num { animation-delay: 0.05s; }
+.js .row:nth-child(2).in .num { animation-delay: 0.12s; }
+.js .row:nth-child(3).in .num { animation-delay: 0.19s; }
+
+/* Frame morph card gets corner accents that draw in */
+.morph-card::before,
+.morph-card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  opacity: var(--p);
+  transition: opacity 0.3s ease;
+}
+
+.morph-card::before {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  transform-origin: top left;
+  transform: scaleX(var(--p)) scaleY(var(--p));
+}
+
+.morph-card::after {
+  right: 8px;
+  bottom: 8px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform-origin: bottom right;
+  transform: scaleX(var(--p)) scaleY(var(--p));
+}
+
+/* Capsule gets a subtle scanline when sealed */
+.capsule::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(184, 242, 75, 0.03) 2px,
+    rgba(184, 242, 75, 0.03) 4px
+  );
+  opacity: var(--p);
+  pointer-events: none;
+}
+
+/* Morph plain text gets a subtle "message bubble" tail when at 0 */
+.morph-plain::before {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-top-color: var(--panel-2);
+  border-right-color: var(--panel-2);
+  opacity: calc(1 - var(--p));
+  transform: rotate(-45deg) scale(calc(1 - var(--p)));
+  transform-origin: bottom left;
+}
+
+/* Verify section gets a subtle grid pattern */
+.verify::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(10, 11, 10, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 11, 10, 0.15) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Footer brand mark pulses slowly */
+@keyframes mark-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 242, 75, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(184, 242, 75, 0); }
+}
+
+footer .brand-mark {
+  animation: mark-pulse 3.5s ease-in-out infinite;
+}
+
+/* Scroll-driven glow on the progress bar */
+@keyframes progress-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(184, 242, 75, 0.3); }
+  50% { box-shadow: 0 0 18px rgba(184, 242, 75, 0.6), 0 0 32px rgba(184, 242, 75, 0.3); }
+}
+
+.progress {
+  animation: progress-glow 4s ease-in-out infinite;
+}
+
+/* Relay live dot syncs with packet animation */
+.relay-live i {
+  animation: blink 2.8s ease-in-out infinite, relay-sync 7s linear infinite;
+}
+
+@keyframes relay-sync {
+  0%, 8% { opacity: 0.35; }
+  14%, 60% { opacity: 1; }
+  66%, 100% { opacity: 0.35; }
+}
+
+/* Button gets a subtle shimmer on hover */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, rgba(184, 242, 75, 0.4), transparent);
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.2s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.button:hover::before {
+  transform: translateX(100%);
+  opacity: 1;
+}
+
+/* Focus styles with our accent */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .morph-card::before,
+  .morph-card::after,
+  .capsule::before,
+  .morph-plain::before,
+  .verify::before,
+  .section::before,
+  .specs li::after,
+  .button::before {
+    display: none !important;
+  }
+  .js .row.in .num {
+    animation: none;
+  }
+  footer .brand-mark {
+    animation: none;
+  }
+  .progress {
+    animation: none;
+  }
+  .relay-live i {
+    animation: blink 2.8s ease-in-out infinite;
+  }
+}
+
 /* Responsive */
 
 @media (max-width: 960px) {

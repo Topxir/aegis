@@ -31,6 +31,7 @@
 
   function revealAll() {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    document.querySelectorAll("section[id]").forEach((el) => el.classList.add("in-view"));
   }
 
   function setupReveal() {
@@ -54,6 +55,22 @@
     );
 
     items.forEach((el) => observer.observe(el));
+
+    // Section in-view for the sweep line
+    const sections = document.querySelectorAll("section[id]");
+    const secObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+          } else {
+            entry.target.classList.remove("in-view");
+          }
+        });
+      },
+      { rootMargin: "0px", threshold: 0.15 }
+    );
+    sections.forEach((el) => secObserver.observe(el));
   }
 
   function setProgress() {
@@ -128,6 +145,17 @@
     });
   }
 
+  // Magnetic hover on spec pills
+  if (!reduce.matches) {
+    document.querySelectorAll(".specs li").forEach((li) => {
+      li.addEventListener("mousemove", (e) => {
+        const rect = li.getBoundingClientRect();
+        li.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        li.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
   // Subtle hover parallax on the relay stage
   const relayStage = document.querySelector(".relay-stage");
   if (relayStage && !reduce.matches) {
@@ -156,6 +184,7 @@
     if (reduce.matches) {
       revealAll();
       setMorph();
+      document.querySelectorAll("section[id]").forEach((el) => el.classList.add("in-view"));
     }
   }
 
