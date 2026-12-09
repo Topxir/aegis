@@ -218,6 +218,9 @@ h1 .accent {
 }
 
 .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
@@ -689,6 +692,7 @@ h1 .accent {
 }
 
 .section {
+  position: relative;
   padding: clamp(64px, 8vw, 96px) 0;
   border-top: 1px solid var(--line);
 }
@@ -1057,6 +1061,9 @@ h3 {
 }
 
 .verify {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) auto;
   gap: 32px;
@@ -1270,11 +1277,17 @@ footer a {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(10, 11, 10, 0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 11, 10, 0.15) 1px, transparent 1px);
+    linear-gradient(rgba(10, 11, 10, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 11, 10, 0.22) 1px, transparent 1px);
   background-size: 28px 28px;
-  opacity: 0.5;
+  opacity: 0.55;
   pointer-events: none;
+  z-index: 0;
+}
+
+.verify > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Footer brand mark pulses slowly */
@@ -1312,7 +1325,7 @@ footer .brand-mark {
 .button::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: 0;
   border-radius: 4px;
   background: linear-gradient(90deg, transparent, rgba(184, 242, 75, 0.4), transparent);
   transform: translateX(-100%);
