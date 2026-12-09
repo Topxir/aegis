@@ -3,7 +3,7 @@
 A small end-to-end encrypted messenger for Windows and Android. Accounts are a username and a
 password; no phone number or e-mail. Status: **alpha, no external audit.**
 
-[Русский](#русский) · [Protocol](docs/PROTOCOL.md) · [Security](SECURITY.md)
+[Website](https://topxir.github.io/aegis/) · [Русский](#русский) · [Protocol](docs/PROTOCOL.md) · [Security](SECURITY.md)
 
 ## What it does
 
