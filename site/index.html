@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis - end-to-end encrypted messenger</title>
+<meta name="description" content="A small end-to-end encrypted messenger for Windows and Android. No phone number, no e-mail, no plaintext on the relay.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Aegis - end-to-end encrypted messenger">
+<meta property="og:description" content="No phone number. No e-mail. Direct chats sealed with X3DH and a Double Ratchet. The relay keeps only padded frames it cannot open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://topxir.github.io/aegis/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <div class="ambient-grain"></div>
+  <div class="ambient-vignette"></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Aegis home">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span>AEGIS</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#demo">Demo</a>
+    <a href="#how">How it works</a>
+    <a href="#limits">Limits</a>
+    <a href="#host">Self-host</a>
+    <a class="nav-out" href="https://github.com/Topxir/aegis">GitHub <span aria-hidden="true">&#8599;</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-meta">
+      <span><span class="dot" aria-hidden="true"></span> v0.3.2-r2 / alpha / no external audit</span>
+      <span>windows 10+ / android 8+</span>
+    </div>
+
+    <h1>
+      <span class="h1-line"><span>A messenger</span></span>
+      <span class="h1-line"><span>that keeps its</span></span>
+      <span class="h1-line"><span class="soft">mouth shut.</span></span>
+    </h1>
+
+    <div class="hero-row">
+      <p class="lede">No phone number. No e-mail. No address book upload. Direct chats use X3DH and a Double Ratchet, and the relay stores only padded frames it cannot open.</p>
+      <div class="hero-side">
+        <div class="actions">
+          <a class="button primary" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-desktop-win64.zip">
+            Download for Windows
+            <span class="button-note">zip / 64-bit</span>
+          </a>
+          <a class="button" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-android.apk">
+            Android APK
+            <span class="button-note">sideload</span>
+          </a>
+        </div>
+        <p class="status"><a href="https://github.com/Topxir/aegis/releases">Releases and checksums</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="demo-section" aria-labelledby="demo-title">
+    <h2 id="demo-title" class="sr-only">A working messenger demo</h2>
+
+    <div class="demo-shell" data-view="app">
+      <div class="demo-bar">
+        <span class="demo-id"><span class="brand-mark" aria-hidden="true"></span> aegis <b>/ direct</b></span>
+        <span class="demo-live"><i aria-hidden="true"></i> interactive demo</span>
+
+        <div class="demo-switch" role="tablist" aria-label="Demo view">
+          <button class="demo-tab is-on" id="tab-app" type="button" role="tab" aria-selected="true" aria-controls="pane-app">app</button>
+          <button class="demo-tab" id="tab-relay" type="button" role="tab" aria-selected="false" aria-controls="pane-relay" tabindex="-1">relay</button>
+        </div>
+      </div>
+
+      <div class="demo-body">
+        <div class="demo-view demo-view-app" id="pane-app" role="tabpanel" aria-labelledby="tab-app">
+          <aside class="demo-rail" aria-label="Chats">
+            <div class="rail-head">
+              <span>chats</span>
+              <span class="rail-count">3</span>
+            </div>
+            <label class="rail-search">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+              <input id="demo-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search chats">
+            </label>
+            <div class="rail-list" id="rail-list">
+              <button class="chat-row is-on" type="button" data-chat="mira" aria-current="true">
+                <span class="avatar" data-seed="91" aria-hidden="true"></span>
+                <span class="chat-row-text"><b>mira</b><small>usual place, 9pm?</small></span>
+                <span class="chat-row-side"><span class="chat-row-time">21:06</span></span>
+              </button>
+              <button class="chat-row" type="button" data-chat="jonas">
+                <span class="avatar" data-seed="47" aria-hidden="true"></span>
+                <span class="chat-row-text"><b>jonas</b><small>stripped before it left the phone.</small></span>
+                <span class="chat-row-side"><span class="chat-row-time">19:42</span></span>
+              </button>
+              <button class="chat-row" type="button" data-chat="field">
+                <span class="avatar" data-seed="203" aria-hidden="true"></span>
+                <span class="chat-row-text"><b>field / group</b><small>nadia: keep the channel quiet.</small></span>
+                <span class="chat-row-side"><span class="chat-row-time">18:10</span><span class="chat-row-badge">3</span></span>
+              </button>
+            </div>
+            <p class="rail-empty" id="rail-empty" hidden>no chats</p>
+            <div class="rail-self">
+              <span class="avatar" data-seed="7" aria-hidden="true"></span>
+              <span><b>you</b><small>vault locked / tor on</small></span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </div>
+          </aside>
+
+          <section class="demo-chat" aria-label="Conversation">
+            <header class="chat-head">
+              <span class="avatar" id="chat-avatar" data-seed="91" aria-hidden="true"></span>
+              <span class="chat-id">
+                <b id="chat-name">mira</b>
+                <small>safety number <span id="chat-safety">7f3a 9c02</span></small>
+              </span>
+              <span class="chat-state"><i aria-hidden="true"></i> sealed</span>
+              <span class="chat-timer">24h</span>
+            </header>
+
+            <div class="thread" id="thread">
+              <div class="thread-inner" id="thread-inner">
+                <div class="day"><span>today</span></div>
+                <div class="sys">disappearing messages / 24 hours</div>
+                <div class="msg in last"><span class="msg-text">the old place is burned.</span><span class="msg-meta">20:41</span></div>
+                <div class="msg out last"><span class="msg-text">north bench. 9pm.</span><span class="msg-meta">20:44 <span class="ticks">&#10003;&#10003;</span></span></div>
+                <div class="msg in last"><span class="msg-text">usual place, 9pm?</span><span class="msg-meta">20:58</span></div>
+                <div class="msg out last"><span class="msg-text">on my way</span><span class="msg-meta">21:04 <span class="ticks">&#10003;&#10003;</span></span></div>
+                <div class="msg in last"><span class="msg-text">bring the small package</span><span class="msg-meta">21:06</span></div>
+              </div>
+            </div>
+
+            <form class="composer" id="composer">
+              <div class="composer-box">
+                <textarea id="composer-input" rows="1" placeholder="Message mira" aria-label="Message mira" maxlength="800" autocomplete="off" spellcheck="false"></textarea>
+                <button class="send" id="send" type="submit" aria-label="Send message" disabled>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+                </button>
+              </div>
+              <p class="composer-hint">enter to send / demo only, nothing leaves this page</p>
+            </form>
+          </section>
+        </div>
+
+        <div class="demo-view demo-view-relay" id="pane-relay" role="tabpanel" aria-labelledby="tab-relay" hidden>
+          <aside class="relay-rail" aria-label="Relay queue">
+            <div class="rail-head">
+              <span>queue</span>
+              <span class="rail-count" id="relay-count">5</span>
+            </div>
+            <div class="relay-list" id="relay-list"></div>
+            <div class="rail-self relay-self">
+              <span class="relay-self-dot" aria-hidden="true"></span>
+              <span><b>tor</b><small>no ip log / no author</small></span>
+            </div>
+          </aside>
+
+          <div class="relay-stage">
+            <div class="relay-read">
+              <p class="relay-kicker" id="relay-kicker">relay copy / frame 0x05</p>
+              <h3>nothing<br>to read</h3>
+              <p class="relay-note">Fixed-size frames. No author. No plaintext. The relay can be seized and still hold nothing it can open.</p>
+              <dl class="relay-facts">
+                <div><dt>size</dt><dd id="frame-size">256 B</dd></div>
+                <div><dt>author</dt><dd>absent</dd></div>
+                <div><dt>content</dt><dd>AEAD-sealed</dd></div>
+                <div><dt>retention</dt><dd>24 h</dd></div>
+              </dl>
+            </div>
+
+            <div class="frame-card" aria-hidden="true">
+              <div class="frame-card-top"><span id="frame-id">frame 0x05</span><span id="frame-size-top">256 B</span></div>
+              <div class="byte-grid" id="byte-grid"></div>
+              <div class="frame-card-foot"><span>queue 7f3a&#8230;c1</span><span>sealed</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="demo-caption">A working simulation of the desktop window. Type a message, then open <b>relay</b> to see what the server would keep.</p>
+    <p class="sr-only" id="demo-status" aria-live="polite"></p>
+  </section>
+
+  <section id="how" class="section section-how">
+    <div class="section-head">
+      <h2>Three things it gets right.</h2>
+      <p class="section-intro">Aegis is small on purpose. The encryption is current, the server is dull, and the keys stay on your device.</p>
+    </div>
+    <div class="rows">
+      <article class="row">
+        <span class="num">01</span>
+        <div>
+          <h3>End-to-end by default</h3>
+          <p>Direct chats use X3DH and a Double Ratchet. A stolen device key does not open earlier messages. Groups and channels use sender keys, one chain per sender. X25519, Ed25519, ChaCha20-Poly1305 and HKDF, from audited Rust crates.</p>
+        </div>
+      </article>
+      <article class="row">
+        <span class="num">02</span>
+        <div>
+          <h3>The relay is blind</h3>
+          <p>The server stores encrypted frames of fixed sizes for a limited time and keeps no IP log. Optional cover traffic makes message timing less useful. With Tor on, the server does not see where a client connects from.</p>
+        </div>
+      </article>
+      <article class="row">
+        <span class="num">03</span>
+        <div>
+          <h3>Your device holds the keys</h3>
+          <p>One vault file encrypted with a key derived from your password (Argon2id). PIN lock, disappearing messages, private notifications, screenshot shield, and photos or videos with metadata stripped before sending.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="interlude" aria-labelledby="blind-spot">
+    <h2 id="blind-spot" class="interlude-quote">Take the server.<br><span>There is nothing to read.</span></h2>
+    <div class="interlude-foot">
+      <p>Fixed-size frames. No author. No plaintext. A seized relay still holds nothing it can open.</p>
+      <span class="interlude-frame" aria-hidden="true">0x02 / 512 B / sealed</span>
+    </div>
+  </section>
+
+  <section id="limits" class="section split">
+    <div class="section-head">
+      <h2>No magic. Read the limits.</h2>
+    </div>
+    <div class="limits">
+      <p>The server sees which queue receives a message and when, plus the username-to-key directory. With Tor off, the TLS terminator (Cloudflare or your proxy) sees your IP address and traffic timing, not the contents.</p>
+      <p class="limits-warn">There are no calls and no message history sync between devices. The project has had no independent audit. Do not rely on it where a compromise would put someone at risk.</p>
+      <p><a href="https://github.com/Topxir/aegis/blob/main/docs/PROTOCOL.md">Read the protocol</a> and <a href="https://github.com/Topxir/aegis/blob/main/SECURITY.md">the security notes</a>.</p>
+    </div>
+  </section>
+
+  <section id="host" class="section">
+    <div class="section-head">
+      <h2>The relay is one binary.</h2>
+      <p class="section-intro">Keep it on a VPS or an always-on box. Run it as a Tor onion service, so the host needs no open inbound ports and your own PC can be off.</p>
+    </div>
+    <div class="host-grid">
+      <div class="host-copy">
+        <p>State is one directory. The <a href="https://github.com/Topxir/aegis/blob/main/deploy/README.md">deployment guide</a> covers Docker, systemd, Tor and an optional Caddy or Cloudflare TLS terminator.</p>
+        <p class="host-stack"><span>Docker</span><span>systemd</span><span>Tor onion</span><span>one data directory</span></p>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar">
+          <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="code-name">deploy.sh</span>
+          <button class="copy" type="button" data-copy="git clone https://github.com/Topxir/aegis.git&#10;cd aegis&#10;sudo AEGIS_SERVER_KEY='...' bash deploy/install.sh&#10;sudo bash deploy/setup-tor.sh" aria-label="Copy install commands">copy</button>
+        </div>
+        <pre class="code"><span class="dim"># on a Debian or Ubuntu host</span>
+git clone https://github.com/Topxir/aegis.git
+cd aegis
+sudo AEGIS_SERVER_KEY='&#8230;' bash deploy/install.sh
+sudo bash deploy/setup-tor.sh</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="verify">
+    <div class="verify-copy">
+      <h2>Check the hash.</h2>
+    </div>
+    <p>Every release ships a <code>SHA256SUMS.txt</code>. Compare it with the file you downloaded. The source is AGPL-3.0-or-later and builds with the Rust toolchain and Android SDK 34.</p>
+    <a class="button" href="https://github.com/Topxir/aegis/releases/latest">
+      Open the latest release
+      <span class="button-note">github / checksums</span>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>AEGIS</span>
+      <small>end-to-end encrypted messenger</small>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/Topxir/aegis">Source</a>
+      <a href="https://github.com/Topxir/aegis/releases">Releases</a>
+      <a href="https://github.com/Topxir/aegis/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/Topxir/aegis/blob/main/LICENSE">AGPL-3.0</a>
+    </nav>
+    <div class="footer-legal">
+      <span>no analytics / no third-party scripts</span>
+      <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
