@@ -265,9 +265,15 @@
 
   /* ===== Helpers ===== */
 
+  // The scripted thread ends at 21:06; the demo clock picks up from there so sent
+  // messages never appear to predate the conversation above them.
+  let demoClock = 21 * 60 + 8;
+
   function nowTime() {
-    const date = new Date();
-    return String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
+    const h = Math.floor(demoClock / 60) % 24;
+    const m = demoClock % 60;
+    demoClock += 1;
+    return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
   }
 
   function announce(text) {
@@ -468,14 +474,15 @@
         const raw = chat.replies[chat.replyIndex % chat.replies.length];
         chat.replyIndex += 1;
         const reply = typeof raw === "string" ? { text: raw } : raw;
+        const time = nowTime();
         chat.messages.push({
           dir: "in",
           text: reply.text,
           who: reply.who,
-          time: nowTime(),
+          time,
         });
         if (openChat !== key) chat.unread = Math.min(9, chat.unread + 1);
-        addFrame(frameSizeFor(reply.text.length), nowTime());
+        addFrame(frameSizeFor(reply.text.length), time);
         renderRail();
         if (openChat === key) {
           renderChat();
@@ -516,13 +523,14 @@
     const text = input?.value.trim();
     if (!chat || !text) return;
 
-    chat.messages.push({ dir: "out", text, time: nowTime() });
+    const time = nowTime();
+    chat.messages.push({ dir: "out", text, time });
     if (input) {
       input.value = "";
       resizeInput();
       updateSend();
     }
-    addFrame(frameSizeFor(text.length), nowTime());
+    addFrame(frameSizeFor(text.length), time);
     renderChat();
     renderRail();
     announce("You to " + chat.name + ": " + text);

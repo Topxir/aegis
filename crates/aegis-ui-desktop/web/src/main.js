@@ -360,6 +360,9 @@ function mnRenderList() {
     if (y == null) anim(r, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: E.out });
     else if (Math.abs(d) > 1) anim(r, [{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 460, easing: E.scene });
   }
+  if (!rows.length && (qv || mn.filter !== 'all')) {
+    mn.list.append(h('div.ls-empty', h('p', t('list.none'))));
+  }
   if (!qv && mn.filter === 'all' && !a.chats.some(c => c.kind !== 'official')) {
     const b = h('button.btn.sm', { type: 'button' }, ico('at'), t('nav.new_chat'));
     b.addEventListener('click', () => mnNewChat());
@@ -671,10 +674,9 @@ function mnChatView(c) {
   if (mnCanWrite(c)) {
     const ta = h('textarea', { rows: 1, placeholder: t('chat.placeholder'), 'aria-label': t('chat.placeholder') });
     const n = h('span.cmp-n', { hidden: true });
-    const send = h('button.ib.send', { type: 'button', 'aria-label': t('chat.send'), disabled: true }, ico('send'));
+    const sendB = h('button.ib.send', { type: 'button', 'aria-label': t('chat.send'), disabled: true }, ico('send'));
     const clip = h('button.ib.bare', { type: 'button', 'aria-label': t('chat.attach') }, ico('clip'));
-    const file = h('input', { type: 'file', accept: 'image/*,video/*', multiple: true, hidden: true, tabIndex: -1 });
-    const comp = h('div.ch-comp.glass', h('div.cmp', clip, h('div.cmp-box', ta, n), send), h('p.ch-hint', t('chat.hint')), file);
+    const comp = h('div.ch-comp.glass', h('div.cmp', clip, h('div.cmp-box', ta, n), sendB), h('p.ch-hint', t('chat.hint')));
     el.append(comp);
     const fit = () => {
       ta.style.height = 'auto';
@@ -684,13 +686,13 @@ function mnChatView(c) {
       n.hidden = len < MN_MAX_TEXT - 200;
       n.textContent = String(MN_MAX_TEXT - len);
       n.classList.toggle('over', len > MN_MAX_TEXT);
-      send.disabled = !ta.value.trim();
+      sendB.disabled = !ta.value.trim();
     };
     ta.addEventListener('input', fit);
     ta.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send.click(); }
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendB.click(); }
     });
-    send.addEventListener('click', () => {
+    sendB.addEventListener('click', () => {
       const text = ta.value.trim();
       if (!text) return;
       if ([...text].length > MN_MAX_TEXT) { flash(t('err.too_long')); shake(comp.querySelector('.cmp-box')); return; }
@@ -1031,7 +1033,7 @@ function mnSearch(v) {
   };
   input.addEventListener('input', run);
   input.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); step(cur + (e.shiftKey ? 1 : -1)); }
+    if (e.key === 'Enter') { e.preventDefault(); step(cur + (e.shiftKey ? -1 : 1)); }
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
   });
   x.addEventListener('click', () => close());

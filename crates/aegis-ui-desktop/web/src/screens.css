@@ -464,6 +464,7 @@ p.stat { margin: 0; }
   .e > .pane { padding-left: 16px; padding-right: 16px; }
   .ch-list { padding: 0 10px; }
   .sec { padding-left: 16px; padding-right: 16px; }
+  .ch-hint { padding: 0 4px; font-size: 11px; }
 }
 
 /* lock */

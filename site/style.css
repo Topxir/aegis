@@ -171,7 +171,7 @@ button {
   justify-content: space-between;
   gap: 24px;
   min-height: var(--header);
-  padding: 10px max(24px, calc((100vw - var(--page)) / 2));
+  padding: 10px max(24px, calc((100% - var(--page)) / 2));
   border-bottom: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(18px) saturate(120%);
@@ -264,8 +264,12 @@ button {
 }
 
 main {
+  width: 100%;
+}
+
+main > :not(.interlude):not(.verify) {
   width: var(--page);
-  margin: 0 auto;
+  margin-inline: auto;
 }
 
 /* ===== Type ===== */
@@ -778,7 +782,7 @@ h3 {
   border-top: 1px solid var(--line);
 }
 
-.rail-self > span:not(.avatar) {
+.rail-self > span:not(.avatar):not(.relay-self-dot) {
   display: grid;
   gap: 2px;
   min-width: 0;
@@ -1427,11 +1431,9 @@ section[id] {
 
 .interlude {
   position: relative;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
   display: grid;
   justify-items: center;
-  padding: clamp(112px, 13vw, 180px) max(28px, calc((100vw - var(--page)) / 2));
+  padding: clamp(112px, 13vw, 180px) max(28px, calc((100% - var(--page)) / 2));
   overflow: hidden;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -1651,13 +1653,11 @@ section[id] {
 /* ===== Verify ===== */
 
 .verify {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
   display: grid;
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.15fr) auto;
   gap: clamp(24px, 4vw, 48px);
   align-items: center;
-  padding: clamp(56px, 6.5vw, 84px) max(24px, calc((100vw - var(--page)) / 2));
+  padding: clamp(56px, 6.5vw, 84px) max(24px, calc((100% - var(--page)) / 2));
   background: var(--text);
   color: var(--ink);
 }
@@ -1871,6 +1871,7 @@ footer {
 @media (max-width: 760px) {
   :root {
     --page: calc(100% - 36px);
+    --header: 73px;
   }
 
   .top {

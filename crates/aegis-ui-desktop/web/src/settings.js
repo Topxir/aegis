@@ -518,7 +518,7 @@ function stLookFx(cx) {
   }));
   return [
     stBlock(t('look.theme'), h('div.grp', h('div.box', theme))),
-    stBlock(t('look.wallpaper'), h('div.grp', walls, h('div.box', h('div.check', h('span', t('look.scope')), wS), h('label.check', h('span', t('look.dim')), dim), h('div.row2', pick)))),
+    stBlock(t('look.wallpaper'), h('div.grp', walls, h('div.box', h('div.check', h('span', t('look.scope')), wS), h('label.check.range-row', h('span', t('look.dim')), dim), h('div.row2', pick)))),
     stBlock(t('look.effect'), h('div.grp', fx, h('div.box', h('div.check', h('span', t('look.scope')), fS)))),
     stBlock(null, h('div.grp', anim, h('div.box', h('div.row2', reset)))),
   ];

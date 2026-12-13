@@ -141,6 +141,20 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .fmsg { margin: 6px 4px 0; font: 400 13px/1.38 var(--sans); color: var(--danger); }
 .fmsg.ok { color: var(--ok); }
 .fmsg:empty { display: none; }
+/* the one native control: a hairline with a bone knob, not the browser's blue */
+input.range { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; margin: 0; background: none; cursor: pointer; }
+input.range::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: var(--line2); }
+input.range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border: 0; border-radius: 50%; background: var(--bone); }
+input.range::-moz-range-track { height: 2px; border-radius: 2px; background: var(--line2); }
+input.range::-moz-range-progress { height: 2px; border-radius: 2px; background: var(--bone); }
+input.range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--bone); }
+input.range:focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; border-radius: var(--r-pill); }
+.check > .range { flex: none; width: 240px; }
+@media (max-width: 560px) {
+  .check.range-row { flex-wrap: wrap; row-gap: 4px; }
+  .check.range-row > span { flex: 1 0 100%; }
+  .check.range-row > .range { width: 100%; }
+}
 
 /* strength meter: four cells, no words */
 .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px 4px 0; }
