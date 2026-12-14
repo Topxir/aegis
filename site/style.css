@@ -1960,6 +1960,11 @@ footer {
     overflow-x: auto;
     overflow-y: hidden;
     flex: none;
+    scrollbar-width: none;
+  }
+
+  .rail-list::-webkit-scrollbar {
+    display: none;
   }
 
   .chat-row {
@@ -2038,6 +2043,11 @@ footer {
     overflow-x: auto;
     overflow-y: hidden;
     flex: none;
+    scrollbar-width: none;
+  }
+
+  .relay-list::-webkit-scrollbar {
+    display: none;
   }
 
   .frame-row {
