@@ -358,7 +358,10 @@
       if (show) visible += 1;
     });
 
-    if (railEmpty) railEmpty.hidden = visible > 0;
+    if (railEmpty) {
+      railEmpty.textContent = query ? "nothing found" : "no chats";
+      railEmpty.hidden = visible > 0;
+    }
   }
 
   search?.addEventListener("input", filterRail);
