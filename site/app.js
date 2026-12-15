@@ -344,6 +344,7 @@
       railList.appendChild(row);
     });
 
+    if (railEmpty) railList.appendChild(railEmpty);
     filterRail();
   }
 
