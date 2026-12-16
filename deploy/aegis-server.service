@@ -1,0 +1,28 @@
+[Unit]
+Description=Aegis relay server
+Documentation=https://github.com/Topxir/aegis
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aegis
+Group=aegis
+EnvironmentFile=/etc/aegis/server.env
+ExecStart=/usr/local/bin/aegis-serverd --bind 127.0.0.1 --port 8443 --data-dir /var/lib/aegis
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+ReadWritePaths=/var/lib/aegis
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

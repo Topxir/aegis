@@ -1,0 +1,12 @@
+# Optional clearnet entry point. Tor is preferred: TLS termination here (or at
+# Cloudflare) sees the client IP address, while the onion service does not.
+#
+#   sudo apt install caddy
+#   sudo cp deploy/Caddyfile /etc/caddy/Caddyfile
+#   sudo systemctl reload caddy
+#
+# Replace example.org and point its DNS A/AAAA record at the VPS first.
+example.org {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8443
+}
