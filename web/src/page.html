@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#030305">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="https://topxir.github.io/aegis/">
+<link rel="alternate" hreflang="ru" href="https://topxir.github.io/aegis/ru/">
+<link rel="alternate" hreflang="x-default" href="https://topxir.github.io/aegis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://topxir.github.io/aegis/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ogAlt}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Aegis">
+    <svg viewBox="0 0 28 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M14 1.4c4.1 2.4 8.2 3.3 12.2 3.5v10.3c0 7.3-4.7 12.8-12.2 15.4C6.5 28 1.8 22.5 1.8 15.2V4.9C5.8 4.7 9.9 3.8 14 1.4Zm0 8.7a2.9 2.9 0 0 0-1.6 5.3l-.9 4.8h5l-.9-4.8a2.9 2.9 0 0 0-1.6-5.3Z"/></svg>
+    <span>aegis</span>
+  </a>
+  <nav aria-label="{{navLabel}}">
+    <a href="#path">{{navPath}}</a>
+    <a href="#inside">{{navInside}}</a>
+    <a href="#limits">{{navLimits}}</a>
+    <a href="https://github.com/Topxir/aegis">GitHub</a>
+    <a class="lang" href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a>
+    <a class="btn btn-small" href="#download">{{navGet}}</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="scene hero" id="top" data-form="eye">
+    <div class="pin">
+      <div class="copy">
+        <h1 class="t">{{heroTitle}}</h1>
+        <p>{{heroText}}</p>
+        <div class="actions">
+          <a class="btn btn-main" data-os="win" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-desktop-win64.zip">{{getWin}}</a>
+          <a class="btn" data-os="android" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-android.apk">{{getApk}}</a>
+        </div>
+        <p class="fine">{{heroFine}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene right-object" data-form="shield">
+    <div class="pin"><div class="copy">
+      <h2 class="t">{{s1Title}}</h2><p>{{s1Text}}</p>
+    </div></div>
+  </section>
+
+  <section class="scene left-object" data-form="key">
+    <div class="pin"><div class="copy">
+      <h2 class="t">{{s2Title}}</h2><p>{{s2Text}}</p>
+    </div></div>
+  </section>
+
+  <section class="scene right-object" data-form="envelope">
+    <div class="pin"><div class="copy">
+      <h2 class="t">{{s3Title}}</h2><p>{{s3Text}}</p>
+    </div></div>
+  </section>
+
+  <section class="scene left-object" data-form="onion">
+    <div class="pin"><div class="copy">
+      <h2 class="t">{{s4Title}}</h2><p>{{s4Text}}</p>
+    </div></div>
+  </section>
+
+  <section class="scene right-object" data-form="print">
+    <div class="pin"><div class="copy">
+      <h2 class="t">{{s5Title}}</h2><p>{{s5Text}}</p>
+    </div></div>
+  </section>
+
+  <div class="path" id="path">
+  <section class="scene right-object route" data-form="route1">
+    <div class="pin"><div class="copy">
+      <h2 class="t">{{pathTitle}}</h2>
+      <p>{{r1Text}}</p>
+      <dl class="sees">
+        <div><dt>{{sees}}</dt><dd>{{r1Sees}}</dd></div>
+        <div><dt>{{nsees}}</dt><dd>{{r1Not}}</dd></div>
+      </dl>
+    </div></div>
+  </section>
+  <section class="scene right-object route" data-form="route2">
+    <div class="pin"><div class="copy">
+      <h3 class="t">{{r2Title}}</h3>
+      <p>{{r2Text}}</p>
+      <dl class="sees">
+        <div><dt>{{sees}}</dt><dd>{{r2Sees}}</dd></div>
+        <div><dt>{{nsees}}</dt><dd>{{r2Not}}</dd></div>
+      </dl>
+    </div></div>
+  </section>
+  <section class="scene right-object route" data-form="route3">
+    <div class="pin"><div class="copy">
+      <h3 class="t">{{r3Title}}</h3>
+      <p>{{r3Text}}</p>
+      <dl class="sees">
+        <div><dt>{{sees}}</dt><dd>{{r3Sees}}</dd></div>
+        <div><dt>{{nsees}}</dt><dd>{{r3Not}}</dd></div>
+      </dl>
+    </div></div>
+  </section>
+  <section class="scene right-object route" data-form="route4">
+    <div class="pin"><div class="copy">
+      <h3 class="t">{{r4Title}}</h3>
+      <p>{{r4Text}}</p>
+      <dl class="sees">
+        <div><dt>{{sees}}</dt><dd>{{r4Sees}}</dd></div>
+        <div><dt>{{nsees}}</dt><dd>{{r4Not}}</dd></div>
+      </dl>
+    </div></div>
+  </section>
+  <div class="rail" aria-hidden="true">
+    <div class="track"><i></i><span><b></b></span></div>
+    <ol><li>{{rail1}}</li><li>{{rail2}}</li><li>{{rail3}}</li><li>{{rail4}}</li></ol>
+  </div>
+  </div>
+
+  <div class="flat" data-form="stream">
+    <section class="wrap block" id="app">
+      <h2 class="t">{{appTitle}}</h2>
+      <p class="fine">{{appFine}}</p>
+      <div class="shots">
+        <article class="say"><h3>{{app1}}</h3><p>{{app1t}}</p></article>
+        <figure class="shot"><img src="/app/chat-{{lang}}.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="{{app1a}}"></figure>
+        <article class="say"><h3>{{app2}}</h3><p>{{app2t}}</p></article>
+        <figure class="shot"><img src="/app/safety-{{lang}}.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="{{app2a}}"></figure>
+        <article class="say"><h3>{{app3}}</h3><p>{{app3t}}</p></article>
+        <figure class="shot"><img src="/app/tor-{{lang}}.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="{{app3a}}"></figure>
+        <article class="say"><h3>{{app4}}</h3><p>{{app4t}}</p></article>
+        <figure class="shot"><img src="/app/lock-{{lang}}.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="{{app4a}}"></figure>
+      </div>
+    </section>
+
+    <section class="wrap block" id="inside">
+      <h2 class="t">{{inTitle}}</h2>
+      <ul class="ledger">
+        <li data-reveal><h3>{{i0}}</h3><p>{{i0t}}</p><canvas class="fig" data-fig="chats" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i1}}</h3><p>{{i1t}}</p><canvas class="fig" data-fig="photo" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i2}}</h3><p>{{i2t}}</p><canvas class="fig" data-fig="vanish" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i3}}</h3><p>{{i3t}}</p><canvas class="fig" data-fig="add" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i4}}</h3><p>{{i4t}}</p><canvas class="fig" data-fig="lock" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i5}}</h3><p>{{i5t}}</p><canvas class="fig" data-fig="note" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i6}}</h3><p>{{i6t}}</p><canvas class="fig" data-fig="shot" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i7}}</h3><p>{{i7t}}</p><canvas class="fig" data-fig="bridge" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i8}}</h3><p>{{i8t}}</p><canvas class="fig" data-fig="cover" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i9}}</h3><p>{{i9t}}</p><canvas class="fig" data-fig="move" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i10}}</h3><p>{{i10t}}</p><canvas class="fig" data-fig="update" aria-hidden="true"></canvas></li>
+        <li data-reveal><h3>{{i11}}</h3><p>{{i11t}}</p><canvas class="fig" data-fig="lang" aria-hidden="true"></canvas></li>
+      </ul>
+    </section>
+
+    <section class="wrap block" id="who">
+      <h2 class="t">{{whoTitle}}</h2>
+      <table class="who" role="table" data-reveal>
+        <caption>{{whoCap}}</caption>
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span class="sr">{{cWhat}}</span></th><th role="columnheader" scope="col">{{c1}}</th><th role="columnheader" scope="col">{{c2}}</th><th role="columnheader" scope="col">{{c3}}</th><th role="columnheader" scope="col">{{c4}}</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">{{wText}}</th>
+            <td role="cell"><span class="col" aria-hidden="true">{{c1}}</span><span class="v"><svg class="eye yes" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g></svg><span class="sr">{{eyeYes}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c2}}</span><span class="v"><svg class="eye no" style="--d:0.80s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c3}}</span><span class="v"><svg class="eye no" style="--d:0.91s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c4}}</span><span class="v"><svg class="eye no" style="--d:1.02s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+          </tr>
+          <tr role="row"><th role="rowheader" scope="row">{{wWho}}</th>
+            <td role="cell"><span class="col" aria-hidden="true">{{c1}}</span><span class="v"><svg class="eye yes" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g></svg><span class="sr">{{eyeYes}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c2}}</span><span class="v"><svg class="eye no" style="--d:1.13s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c3}}</span><span class="v"><svg class="eye no" style="--d:1.24s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c4}}</span><span class="v"><svg class="eye no" style="--d:1.35s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+          </tr>
+          <tr role="row"><th role="rowheader" scope="row">{{wFor}}</th>
+            <td role="cell"><span class="col" aria-hidden="true">{{c1}}</span><span class="v"><svg class="eye yes" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g></svg><span class="sr">{{eyeYes}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c2}}</span><span class="v"><svg class="eye part" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path class="up" d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10"/><path d="M2 10C7 17 11.5 18.5 16 18.5S25 17 30 10M2 10h28"/><path class="half" d="M11.5 10a4.5 4.5 0 0 0 9 0z"/></g></svg><span class="sr">{{eyePart}}</span><small>{{wFor1}}</small></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c3}}</span><span class="v"><svg class="eye no" style="--d:1.46s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c4}}</span><span class="v"><svg class="eye no" style="--d:1.57s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+          </tr>
+          <tr role="row"><th role="rowheader" scope="row">{{wIp}}</th>
+            <td role="cell"><span class="col" aria-hidden="true">{{c1}}</span><span class="v"><svg class="eye no" style="--d:1.68s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c2}}</span><span class="v"><svg class="eye no" style="--d:1.79s" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g><path class="c" d="M2 8C7 13 11.5 14.5 16 14.5S25 13 30 8M7.5 12.4 5.5 16M16 14.5V19M24.5 12.4l2 3.6"/></svg><span class="sr">{{eyeNo}}</span></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c3}}</span><span class="v"><svg class="eye part" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path class="up" d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10"/><path d="M2 10C7 17 11.5 18.5 16 18.5S25 17 30 10M2 10h28"/><path class="half" d="M11.5 10a4.5 4.5 0 0 0 9 0z"/></g></svg><span class="sr">{{eyePart}}</span><small>{{wIp2}}</small></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c4}}</span><span class="v"><svg class="eye yes" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10C25 17 20.5 18.5 16 18.5S7 17 2 10Z"/><circle cx="16" cy="10" r="3.6"/></g></svg><span class="sr">{{eyeYes}}</span></span></td>
+          </tr>
+          <tr role="row"><th role="rowheader" scope="row">{{wWhen}}</th>
+            <td role="cell"><span class="col" aria-hidden="true">{{c1}}</span><span class="v"><svg class="eye part" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path class="up" d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10"/><path d="M2 10C7 17 11.5 18.5 16 18.5S25 17 30 10M2 10h28"/><path class="half" d="M11.5 10a4.5 4.5 0 0 0 9 0z"/></g></svg><span class="sr">{{eyePart}}</span><small>{{wWhen0}}</small></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c2}}</span><span class="v"><svg class="eye part" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path class="up" d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10"/><path d="M2 10C7 17 11.5 18.5 16 18.5S25 17 30 10M2 10h28"/><path class="half" d="M11.5 10a4.5 4.5 0 0 0 9 0z"/></g></svg><span class="sr">{{eyePart}}</span><small>{{wWhen1}}</small></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c3}}</span><span class="v"><svg class="eye part" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path class="up" d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10"/><path d="M2 10C7 17 11.5 18.5 16 18.5S25 17 30 10M2 10h28"/><path class="half" d="M11.5 10a4.5 4.5 0 0 0 9 0z"/></g></svg><span class="sr">{{eyePart}}</span><small>{{wWhen2}}</small></span></td>
+            <td role="cell"><span class="col" aria-hidden="true">{{c4}}</span><span class="v"><svg class="eye part" viewBox="0 0 32 20" aria-hidden="true"><g class="o"><path class="up" d="M2 10C7 3 11.5 1.5 16 1.5S25 3 30 10"/><path d="M2 10C7 17 11.5 18.5 16 18.5S25 17 30 10M2 10h28"/><path class="half" d="M11.5 10a4.5 4.5 0 0 0 9 0z"/></g></svg><span class="sr">{{eyePart}}</span><small>{{wWhen3}}</small></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="wrap block" id="hood">
+      <h2 class="t">{{hoodTitle}}</h2>
+      <div class="works">
+      <dl class="spec">
+        <div data-reveal><dt>{{h0}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#2-identity">Ed25519, X25519</a></dd></div>
+        <div data-reveal><dt>{{h1}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#272-handshake">X3DH</a></dd></div>
+        <div data-reveal><dt>{{h2}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#273-double-ratchet">Double Ratchet, ChaCha20-Poly1305</a></dd></div>
+        <div data-reveal><dt>{{h3}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#28-groups-and-channels-with-sender-keys">Sender keys</a></dd></div>
+        <div data-reveal><dt>{{h4}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#13-attachments-photos-and-videos">ChaCha20-Poly1305, 1 MiB chunks</a></dd></div>
+        <div data-reveal><dt>{{h5}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#9-local-storage">Argon2id, ChaCha20-Poly1305</a></dd></div>
+        <div data-reveal><dt>{{h6}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#23-sealed-transport">Tor onion service, sealed requests</a></dd></div>
+        <div data-reveal><dt>{{h7}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#4-queues-server">SHA-256 proof of work, 18 bits</a></dd></div>
+        <div data-reveal><dt>{{h8}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#29-signed-updates">Ed25519, SHA-256</a></dd></div>
+        <div data-reveal><dt>{{h9}}</dt><dd><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md#11-test-vectors">Rust, Kotlin, test-vectors.json</a></dd></div>
+      </dl>
+      <canvas class="fig big" data-fig="ratchet" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <section class="wrap block limits" id="limits">
+      <h2 class="t">{{limTitle}}</h2>
+      <ul>
+        <li>{{l1}}</li><li>{{l2}}</li><li>{{l3}}</li><li>{{l4}}</li><li>{{l5}}</li>
+      </ul>
+      <p class="links"><a href="https://github.com/Topxir/aegis/blob/redesign/SECURITY.md">{{limSec}}</a><a href="https://github.com/Topxir/aegis/blob/redesign/docs/PROTOCOL.md">{{limProto}}</a><a href="https://github.com/Topxir/aegis/tree/redesign/crates/aegis-server">{{limSrc}}</a></p>
+    </section>
+
+    <section class="wrap block" id="questions">
+      <h2 class="t">{{qTitle}}</h2>
+      <div class="faq">
+        <details><summary>{{q1}}</summary><p>{{a1}}</p></details>
+        <details><summary>{{q2}}</summary><p>{{a2}}</p></details>
+        <details><summary>{{q3}}</summary><p>{{a3}}</p></details>
+        <details><summary>{{q4}}</summary><p>{{a4}}</p></details>
+        <details><summary>{{q5}}</summary><p>{{a5}}</p></details>
+        <details><summary>{{q6}}</summary><p>{{a6}}</p></details>
+        <details><summary>{{q7}}</summary><p>{{a7}}</p></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="scene end" id="download" data-form="end">
+    <div class="pin"><div class="copy">
+      <div>
+        <h2 class="t">{{endTitle}}</h2><p>{{endText}}</p>
+        <p class="fine">{{endFine}}</p>
+      </div>
+      <div class="actions">
+          <a class="btn btn-main" data-os="win" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-desktop-win64.zip">{{getWin}}</a>
+          <a class="btn" data-os="android" href="https://github.com/Topxir/aegis/releases/latest/download/aegis-android.apk">{{getApk}}</a>
+      </div>
+    </div></div>
+    <footer><span>AGPL-3.0</span><a href="https://github.com/Topxir/aegis">{{footSource}}</a><a href="https://github.com/Topxir/aegis/releases">{{footReleases}}</a></footer>
+  </section>
+</main>
+</body>
+</html>
